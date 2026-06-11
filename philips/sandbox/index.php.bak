@@ -1,0 +1,947 @@
+                                     <?php
+/** Auther : Arthit P 2025; Test Engineering
+ * PHP Code สำหรับดึงข้อมูล XML จาก MSSQL Database
+ * พร้อม Search Box และ Date Range Filter และ Daily Chart
+ */
+
+// การตั้งค่าการเชื่อมต่อ MSSQL
+$serverName = "nts3117"; // เช่น "localhost" หรือ "192.168.1.100\SQLEXPRESS"
+$connectionInfo = array(
+    "Database" => "KETL_Philips_FCT",
+    "UID" => "Philips_FCT",
+    "PWD" => "KETL#Philps_FCT_01!",
+    "CharacterSet" => "UTF-8",
+    "ReturnDatesAsStrings" => true
+);
+
+// รับค่าจาก Form
+$serialPattern = isset($_GET['serial_pattern']) ? $_GET['serial_pattern'] : '';
+$pnPattern = isset($_GET['pn_pattern']) ? $_GET['pn_pattern'] : '';
+$startDate = isset($_GET['start_date']) ? $_GET['start_date'] : '';
+$endDate = isset($_GET['end_date']) ? $_GET['end_date'] : '';
+$statusFilter = isset($_GET['status_filter']) ? $_GET['status_filter'] : ''; // เพิ่ม status filter
+$showResults = !empty($serialPattern) || !empty($pnPattern) || !empty($startDate) || !empty($endDate) || !empty($statusFilter);
+
+// ฟังก์ชันสำหรับสร้าง SQL query แบบไดนามิก
+function buildQuery($serialPattern, $pnPattern, $startDate, $endDate, $statusFilter = '') {
+    $sql = "SELECT TOP (2000) 
+                record_input_id,
+                Material,
+                Serial,
+                dtime_stamp,
+                QualityReport,
+                CAST(QualityReport AS XML).value('(//*[local-name()=\"TestSystemPartNumber\"])[1]', 'VARCHAR(50)') AS testerID,
+                CAST(QualityReport AS XML).value('(//*[local-name()=\"TestSoftwareName\"])[1]', 'VARCHAR(150)') AS softwareName,
+                CAST(QualityReport AS XML).value('(//*[local-name()=\"TestSoftwareRevision\"])[1]', 'VARCHAR(50)') AS softwareRev,
+                CAST(QualityReport AS XML).value('(//*[local-name()=\"Status\"])[1]', 'VARCHAR(50)') AS status_value,
+                CAST(QualityReport AS XML).value('(//*[local-name()=\"DefectTypeText\"])[1]', 'VARCHAR(255)') AS defect_type_text
+            FROM Raw_Input_Complete_Record
+            WHERE CAST(QualityReport AS XML).exist('//*[local-name()=\"Status\" and (text()=\"PASS\" or text()=\"FAIL\")]') = 1";
+    
+    $conditions = array();
+    
+    // เพิ่มเงื่อนไข Serial
+    if (!empty($serialPattern)) {
+        $conditions[] = "Serial LIKE '" . $serialPattern . "'";
+    }
+   
+       // เพิ่มเงื่อนไข Serial
+    if (!empty($pnPattern)) {
+        $conditions[] = "Material LIKE '" . $pnPattern . "'";
+    }
+        
+    // เพิ่มเงื่อนไข Date Range
+    if (!empty($startDate)) {
+        $conditions[] = "dtime_stamp >= '" . $startDate . " 00:00:00'";
+    }
+    
+    if (!empty($endDate)) {
+        $conditions[] = "dtime_stamp <= '" . $endDate . " 23:59:59'";
+    }
+    
+    // เพิ่มเงื่อนไข Status Filter
+    if (!empty($statusFilter)) {
+        $conditions[] = "CAST(QualityReport AS XML).value('(//*[local-name()=\"Status\"])[1]', 'VARCHAR(50)') = '" . $statusFilter . "'";
+    }
+    
+    // รวมเงื่อนไขทั้งหมด
+    if (!empty($conditions)) {
+        $sql .= " AND " . implode(" AND ", $conditions);
+    }
+    
+    $sql .= " ORDER BY dtime_stamp ASC";
+    
+    return $sql;
+}
+
+// ฟังก์ชันสำหรับส่งออกข้อมูลเป็น JSON
+function outputJson($results) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// ฟังก์ชันสำหรับส่งออกข้อมูลเป็น CSV
+function outputCsv($results, $filename = 'quality_report.csv') {
+    if (empty($results)) return;
+    
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename=' . $filename);
+    
+    $output = fopen('php://output', 'w');
+    
+    // เขียน BOM สำหรับ UTF-8
+    fputs($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+    
+    // หัวตาราง
+    fputcsv($output, ['Record ID', 'Material', 'TesterID', 'Serial', 'Date Time', 'Status', 'Defect Type']);
+    
+    // ข้อมูล
+    foreach ($results as $row) {
+        fputcsv($output, [
+            $row['record_input_id'],
+            $row['Material'],
+            $row['TesterID'],
+            $row['Serial'],
+            $row['dtime_stamp'],
+            $row['status_value'],
+            $row['defect_type_text'] ?? ''
+        ]);
+    }
+    
+    fclose($output);
+    exit;
+}
+
+$results = array();
+
+// จัดการ export ก่อน
+if (isset($_GET['export']) && ($serialPattern || $pnPattern || $startDate || $endDate || $statusFilter)) {
+    $conn = sqlsrv_connect($serverName, $connectionInfo);
+    if ($conn === false) {
+        die("Connection failed: " . print_r(sqlsrv_errors(), true));
+    }
+    
+    $sql = buildQuery($serialPattern, $pnPattern, $startDate, $endDate, $statusFilter);
+    $stmt = sqlsrv_query($conn, $sql);
+    
+    if ($stmt !== false) {
+        $exportResults = array();
+        while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+            $exportResults[] = $row;
+        }
+        
+        sqlsrv_free_stmt($stmt);
+        sqlsrv_close($conn);
+        
+        if ($_GET['export'] == 'json') {
+            outputJson($exportResults);
+        } elseif ($_GET['export'] == 'csv') {
+            outputCsv($exportResults, 'quality_report_' . date('Y-m-d_H-i-s') . '.csv');
+        }
+    }
+}
+
+// Query ข้อมูลสำหรับแสดงผล
+if ($showResults) {
+    $conn = sqlsrv_connect($serverName, $connectionInfo);
+    
+    if ($conn === false) {
+        die("Connection failed: " . print_r(sqlsrv_errors(), true));
+    }
+    
+    try {
+        $sql = buildQuery($serialPattern, $pnPattern, $startDate, $endDate, $statusFilter);
+        $stmt = sqlsrv_query($conn, $sql);
+        
+        if ($stmt === false) {
+            die("Query failed: " . print_r(sqlsrv_errors(), true));
+        }
+        
+        // เก็บผลลัพธ์ในอาร์เรย์
+        while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+            $results[] = $row;
+        }
+        
+        sqlsrv_free_stmt($stmt);
+        
+    } catch (Exception $e) {
+        echo "Error: " . $e->getMessage();
+    }
+    
+    sqlsrv_close($conn);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Report Search</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .logo-container {
+            text-align: center;
+            margin-left: 20px;
+        }
+        .logo-container img {
+            height: 60px;
+            margin-bottom: 5px;
+            max-width: 200px;
+        }
+        .logo-text {
+            font-size: 12px;
+            color: #666;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .logo-container {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+        }
+        .form-container { 
+            background: #f9f9f9; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-group input[type="text"] {
+            width: 250px;
+        }
+        .form-group input[type="date"] {
+            width: 150px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #005a8b;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+            font-size: 14px;
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #f0f0f0; 
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        .pass { color: #28a745; font-weight: bold; }
+        .fail { color: #dc3545; font-weight: bold; }
+        .export-buttons { 
+            margin: 20px 0; 
+            text-align: right;
+        }
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007cba;
+            flex: 1;
+        }
+        .stat-box h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007cba;
+        }
+        .quality-preview {
+            max-width: 200px; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            white-space: nowrap;
+            font-family: monospace;
+            font-size: 12px;
+            background: #f8f9fa;
+            padding: 4px;
+            border-radius: 3px;
+        }
+        .no-results {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+        }
+        .search-info {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .chart-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-top: 15px;
+        }
+        .chart-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .chart-info {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <h1>KETL TEST ENGINEERING : TEST INFORMATION REPORT</h1>
+            <div class="logo-container">
+                <img src="../esd/images/kimball_logo.jpg" alt="Kimball Electronics(Thailand)">
+                <div class="logo-text">KETL TEST ENGINEERING</div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <h3>Search Parameters</h3>
+            <form method="GET" action="">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serial_pattern">Serial Pattern:</label>
+                        <input type="text" id="serial_pattern" name="serial_pattern" 
+                               value="<?php echo htmlspecialchars($serialPattern); ?>" 
+                               placeholder="เช่น D1802011806C44% หรือ %ABC%">
+                    </div>  
+                    <div class="form-group">
+                        <label for="pn_pattern">Part Number:</label>
+                        <input type="text" id="pn_pattern" name="pn_pattern" 
+                               value="<?php echo htmlspecialchars($pnPattern); ?>" 
+                               placeholder="เช่น CAX% หรือ %CAX%">
+                    </div>  
+                                     
+                    <div class="form-group">
+                        <label for="start_date">Start Date:</label>
+                        <input type="date" id="start_date" name="start_date" 
+                               value="<?php echo htmlspecialchars($startDate); ?>">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end_date">End Date:</label>
+                        <input type="date" id="end_date" name="end_date" 
+                               value="<?php echo htmlspecialchars($endDate); ?>">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn">Search</button>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                    <button type="button" class="btn btn-secondary" onclick="setToday()">Today</button>
+                    <button type="button" class="btn btn-secondary" onclick="setThisWeek()">This Week</button>
+                    <button type="button" class="btn btn-secondary" onclick="setThisMonth()">This Month</button>
+                </div>
+            </form>
+        </div>
+
+        <?php if ($showResults): ?>
+            <div class="search-info">
+                <strong>Search Criteria:</strong>
+                <?php if ($serialPattern): ?>
+                    Serial: <code><?php echo htmlspecialchars($serialPattern); ?></code>
+                <?php endif; ?>   
+                <?php if ($pnPattern): ?>
+                    PartNumber: <code><?php echo htmlspecialchars($pnPattern); ?></code>
+                <?php endif; ?>        
+                <?php if ($startDate): ?>
+                    From: <code><?php echo htmlspecialchars($startDate); ?></code>
+                <?php endif; ?>
+                <?php if ($endDate): ?>
+                    To: <code><?php echo htmlspecialchars($endDate); ?></code>
+                <?php endif; ?>
+                <?php if ($statusFilter): ?>
+                    Status: <code style="color: <?php echo $statusFilter == 'PASS' ? '#28a745' : '#dc3545'; ?>;"><?php echo htmlspecialchars($statusFilter); ?></code>
+                <?php endif; ?>
+            </div>
+            
+            <?php if (!empty($results)): ?>
+                <div class="export-buttons">
+                    <a href="?export=json&serial_pattern=<?php echo urlencode($serialPattern); ?>&pn_pattern=<?php echo urlencode($pnPattern); ?>&start_date=<?php echo urlencode($startDate); ?>&end_date=<?php echo urlencode($endDate); ?>&status_filter=<?php echo urlencode($statusFilter); ?>" 
+                       class="btn btn-success">Export JSON</a>
+                    <a href="?export=csv&serial_pattern=<?php echo urlencode($serialPattern); ?>&pn_pattern=<?php echo urlencode($pnPattern); ?>&start_date=<?php echo urlencode($startDate); ?>&end_date=<?php echo urlencode($endDate); ?>&status_filter=<?php echo urlencode($statusFilter); ?>" 
+                       class="btn btn-success">Export CSV</a>
+                </div>
+
+                <?php
+                // คำนวณสถิติ
+                $passCount = 0;
+                $failCount = 0;
+                $defectTypes = array();
+                $dateRange = array();
+                $dailyStats = array(); // สำหรับกราฟรายวัน
+                
+                foreach ($results as $row) {
+                    // นับ PASS/FAIL
+                    if ($row['status_value'] == 'PASS') {
+                        $passCount++;
+                    } elseif ($row['status_value'] == 'FAIL') {
+                        $failCount++;
+                        if (!empty($row['defect_type_text'])) {
+                            $defectTypes[$row['defect_type_text']] = ($defectTypes[$row['defect_type_text']] ?? 0) + 1;
+                        }
+                    }
+                    
+                    // รวบรวมข้อมูลรายวัน
+                    if (!empty($row['dtime_stamp'])) {
+                        $dateOnly = date('Y-m-d', strtotime($row['dtime_stamp']));
+                        
+                        if (!isset($dailyStats[$dateOnly])) {
+                            $dailyStats[$dateOnly] = ['PASS' => 0, 'FAIL' => 0];
+                        }
+                        
+                        if ($row['status_value'] == 'PASS') {
+                            $dailyStats[$dateOnly]['PASS']++;
+                        } elseif ($row['status_value'] == 'FAIL') {
+                            $dailyStats[$dateOnly]['FAIL']++;
+                        }
+                        
+                        $dateRange[] = $row['dtime_stamp'];
+                    }
+                }
+                
+                // เรียงลำดับวันที่
+                ksort($dailyStats);
+                
+                $totalCount = count($results);
+                $passRate = $totalCount > 0 ? round(($passCount / $totalCount) * 100, 2) : 0;
+                ?>
+
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h4>Total Records</h4>
+                        <div class="stat-number"><?php echo $totalCount; ?></div>
+                    </div>
+                    <div class="stat-box">
+                        <h4>PASS</h4>
+                        <div class="stat-number" style="color: #28a745;"><?php echo $passCount; ?></div>
+                        <small><?php echo $passRate; ?>%</small>
+                    </div>
+                    <div class="stat-box">
+                        <h4>FAIL</h4>
+                        <div class="stat-number" style="color: #dc3545;"><?php echo $failCount; ?></div>
+                        <small><?php echo round(100 - $passRate, 2); ?>%</small>
+                    </div>
+                    <?php if (!empty($defectTypes)): ?>
+                    <div class="stat-box">
+                        <h4>Defect Types</h4>
+                        <div class="stat-number"><?php echo count($defectTypes); ?></div>
+                        <small>unique types</small>
+                    </div>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Overall Pie Chart -->
+                <div class="chart-container">
+                    <div class="chart-title">Overall PASS/FAIL Distribution</div>
+                    <div class="chart-info">คลิกที่กราฟเพื่อดูข้อมูล PASS หรือ FAIL โดยรวม</div>
+                    <div class="chart-wrapper" style="height: 300px;">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+
+                <script>
+                // ข้อมูลสำหรับกราฟวงกลม
+                const totalPassCount = <?php echo $passCount; ?>;
+                const totalFailCount = <?php echo $failCount; ?>;
+                const totalRecords = <?php echo $totalCount; ?>;
+                const overallPassRate = <?php echo $passRate; ?>;
+                const overallFailRate = <?php echo round(100 - $passRate, 2); ?>;
+
+                // สร้างกราฟวงกลม
+                const pieCtx = document.getElementById('pieChart').getContext('2d');
+                const pieChart = new Chart(pieCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['PASS', 'FAIL'],
+                        datasets: [{
+                            data: [totalPassCount, totalFailCount],
+                            backgroundColor: [
+                                'rgba(40, 167, 69, 0.8)',
+                                'rgba(220, 53, 69, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(40, 167, 69, 1)',
+                                'rgba(220, 53, 69, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    generateLabels: function(chart) {
+                                        const original = Chart.defaults.plugins.legend.labels.generateLabels;
+                                        const labels = original.call(this, chart);
+                                        
+                                        // เพิ่มข้อมูล percentage ใน legend
+                                        labels.forEach((label, index) => {
+                                            const value = chart.data.datasets[0].data[index];
+                                            const percentage = index === 0 ? overallPassRate : overallFailRate;
+                                            label.text = label.text + `: ${value} (${percentage}%)`;
+                                        });
+                                        
+                                        return labels;
+                                    },
+                                    font: {
+                                        size: 14
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: function(tooltipItems) {
+                                        return 'Overall Results';
+                                    },
+                                    label: function(context) {
+                                        const label = context.label;
+                                        const value = context.parsed;
+                                        const percentage = (value / totalRecords * 100).toFixed(1);
+                                        return label + ': ' + value + ' records (' + percentage + '%)';
+                                    },
+                                    afterLabel: function(context) {
+                                        return [
+                                            '',
+                                            'Total: ' + totalRecords + ' records',
+                                            '✅ Pass Yield: ' + overallPassRate + '%',
+                                            '❌ Fail Rate: ' + overallFailRate + '%'
+                                        ];
+                                    },
+                                    footer: function(tooltipItems) {
+                                        return 'คลิกเพื่อดูข้อมูล ' + tooltipItems[0].label;
+                                    }
+                                },
+                                backgroundColor: 'rgba(0,0,0,0.8)',
+                                titleColor: '#fff',
+                                bodyColor: '#fff',
+                                footerColor: '#fff'
+                            }
+                        },
+                        onClick: function(event, elements) {
+                            if (elements && elements.length > 0) {
+                                const index = elements[0].index;
+                                const status = index === 0 ? 'PASS' : 'FAIL'; // 0 = PASS, 1 = FAIL
+                                
+                                console.log('Pie Chart Clicked:', status, 'Index:', index); // Debug
+                                
+                                // สร้าง URL สำหรับค้นหาข้อมูล status ที่เลือก
+                                const url = new URL(window.location);
+                                url.searchParams.set('status_filter', status);
+                                
+                                // รักษา parameters อื่นๆ ที่มีอยู่
+                                const currentParams = new URLSearchParams(window.location.search);
+                                if (currentParams.get('serial_pattern')) {
+                                    url.searchParams.set('serial_pattern', currentParams.get('serial_pattern'));
+                                }
+                                if (currentParams.get('pn_pattern')) {
+                                    url.searchParams.set('pn_pattern', currentParams.get('pn_pattern'));
+                                }
+                                if (currentParams.get('start_date')) {
+                                    url.searchParams.set('start_date', currentParams.get('start_date'));
+                                }
+                                if (currentParams.get('end_date')) {
+                                    url.searchParams.set('end_date', currentParams.get('end_date'));
+                                }
+                                
+                                console.log('Pie Chart URL:', url.toString()); // Debug
+                                
+                                // เปิดในหน้าใหม่
+                                window.open(url.toString(), '_blank');
+                            }
+                        },
+                        onHover: function(event, elements) {
+                            event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+                        }
+                    }
+                });
+                </script>
+
+                <?php if (count($dailyStats) > 1 && !$statusFilter): ?>
+                <!-- Daily Chart - แสดงเฉพาะเมื่อไม่ได้กรอง status อยู่ -->
+                <div class="chart-container">
+                    <div class="chart-title">Daily PASS/FAIL Analysis</div>
+                    <div class="chart-info">คลิกที่กราฟเพื่อดูข้อมูลในวันนั้น (คลิกสีเขียว = PASS, คลิกสีแดง = FAIL)</div>
+                    <div class="chart-wrapper">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                </div>
+
+                <script>
+                // ข้อมูลสำหรับกราฟ
+                const dailyData = <?php echo json_encode($dailyStats); ?>;
+                const labels = Object.keys(dailyData);
+                const passData = labels.map(date => dailyData[date].PASS);
+                const failData = labels.map(date => dailyData[date].FAIL);
+                
+                // คำนวณ yield percentage สำหรับแต่ละวัน
+                const dailyYield = labels.map(date => {
+                    const pass = dailyData[date].PASS;
+                    const fail = dailyData[date].FAIL;
+                    const total = pass + fail;
+                    return {
+                        passRate: total > 0 ? Number(((pass / total) * 100).toFixed(1)) : 0,
+                        failRate: total > 0 ? Number(((fail / total) * 100).toFixed(1)) : 0,
+                        total: total,
+                        pass: pass,
+                        fail: fail
+                    };
+                });
+
+                console.log('Daily Yield Data:', dailyYield); // Debug
+
+                // สร้างกราฟ
+                const ctx = document.getElementById('dailyChart').getContext('2d');
+                const dailyChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels.map((date, index) => {
+                            // แปลงวันที่เป็นรูปแบบที่อ่านง่าย
+                            const d = new Date(date);
+                            const dateStr = d.toLocaleDateString('th-TH', { 
+                                month: 'short', 
+                                day: 'numeric',
+                                weekday: 'short'
+                            });
+                            // เพิ่ม yield percentage
+                            return dateStr + '\n(' + dailyYield[index].passRate + '% PASS)';
+                        }),
+                        datasets: [{
+                            label: 'PASS',
+                            data: passData,
+                            backgroundColor: 'rgba(40, 167, 69, 0.8)',
+                            borderColor: 'rgba(40, 167, 69, 1)',
+                            borderWidth: 1
+                        }, {
+                            label: 'FAIL',
+                            data: failData,
+                            backgroundColor: 'rgba(220, 53, 69, 0.8)',
+                            borderColor: 'rgba(220, 53, 69, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'point'
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: function(tooltipItems) {
+                                        const index = tooltipItems[0].dataIndex;
+                                        const date = labels[index];
+                                        const total = dailyYield[index].total;
+                                        return date + ' - Total: ' + total + ' records';
+                                    },
+                                    label: function(context) {
+                                        const datasetLabel = context.dataset.label;
+                                        const value = context.parsed.y;
+                                        const index = context.dataIndex;
+                                        const yieldData = dailyYield[index];
+                                        
+                                        let percentage;
+                                        if (datasetLabel === 'PASS') {
+                                            percentage = yieldData.passRate;
+                                        } else {
+                                            percentage = yieldData.failRate;
+                                        }
+                                        
+                                        return datasetLabel + ': ' + value + ' records (' + percentage + '%)';
+                                    },
+                                    afterLabel: function(context) {
+                                        const index = context.dataIndex;
+                                        const yieldData = dailyYield[index];
+                                        
+                                        if (context.datasetIndex === 0) { // แสดงสรุปเฉพาะครั้งแรก
+                                            return [
+                                                '',
+                                                'Summary:',
+                                                '✅ Pass Yield: ' + yieldData.passRate + '%',
+                                                '❌ Fail Rate: ' + yieldData.failRate + '%'
+                                            ];
+                                        }
+                                        return '';
+                                    },
+                                    footer: function(tooltipItems) {
+                                        return 'คลิกเพื่อดูข้อมูล ' + tooltipItems[0].dataset.label;
+                                    }
+                                },
+                                displayColors: true,
+                                backgroundColor: 'rgba(0,0,0,0.8)',
+                                titleColor: '#fff',
+                                bodyColor: '#fff',
+                                footerColor: '#fff',
+                                borderColor: '#333',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: true
+                                },
+                                ticks: {
+                                    maxRotation: 45,
+                                    minRotation: 0,
+                                    font: {
+                                        size: 11
+                                    }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    display: true
+                                },
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        onClick: function(event, elements) {
+                            if (elements && elements.length > 0) {
+                                const index = elements[0].index;
+                                const datasetIndex = elements[0].datasetIndex;
+                                const selectedDate = labels[index];
+                                const status = datasetIndex === 0 ? 'PASS' : 'FAIL'; // 0 = PASS, 1 = FAIL
+                                
+                                console.log('Clicked:', selectedDate, status, 'DatasetIndex:', datasetIndex, 'Yield:', dailyYield[index]); // Debug
+                                
+                                // สร้าง URL สำหรับค้นหาข้อมูลในวันที่เลือกและสถานะที่เลือก
+                                const url = new URL(window.location);
+                                url.searchParams.set('start_date', selectedDate);
+                                url.searchParams.set('end_date', selectedDate);
+                                url.searchParams.set('status_filter', status);
+                                
+                                // ล้าง parameters อื่นๆ เพื่อให้ focus เฉพาะวันที่และ status
+                                if (!url.searchParams.get('serial_pattern')) {
+                                    url.searchParams.delete('serial_pattern');
+                                }
+                                if (!url.searchParams.get('pn_pattern')) {
+                                    url.searchParams.delete('pn_pattern');
+                                }
+                                
+                                console.log('New URL:', url.toString()); // Debug
+                                
+                                // เปิดในหน้าใหม่
+                                window.open(url.toString(), '_blank');
+                            }
+                        },
+                        onHover: function(event, elements) {
+                            event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+                        }
+                    }
+                });
+                </script>
+                <?php endif; ?>
+
+                <h2>Search Results (<?php echo $totalCount; ?> records)</h2>
+                
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Record ID</th>  
+                                <th>Serial</th>
+                                <th>Part Number</th>
+                                <th>Tester ID</th>
+                                <th>Software Name</th>
+                                <th>Software Version</th>
+                                <th>Date Time</th>
+                                <th>Status</th>
+                                <th>Defect Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($results as $row): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($row['record_input_id']); ?></td>
+                                <td><strong><?php echo htmlspecialchars($row['Serial']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($row['Material']); ?></td>
+                                <td><?php echo htmlspecialchars($row['testerID']); ?></td>
+                                <td><?php echo htmlspecialchars($row['softwareName']); ?></td>
+                                <td><?php echo htmlspecialchars($row['softwareRev']); ?></td>
+                                <td><?php echo htmlspecialchars($row['dtime_stamp']); ?></td>
+                                <td>
+                                    <span class="<?php echo strtolower($row['status_value']); ?>">
+                                        <?php echo htmlspecialchars($row['status_value']); ?>
+                                    </span>
+                                </td>
+                                <td><?php echo htmlspecialchars($row['defect_type_text'] ?? 'N/A'); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <?php if (!empty($defectTypes)): ?>
+                <h3>Defect Type Distribution</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 20px 0;">
+                    <?php foreach ($defectTypes as $type => $count): ?>
+                    <div class="stat-box" style="border-left-color: #dc3545;">
+                        <strong><?php echo htmlspecialchars($type); ?></strong><br>
+                        <span style="font-size: 18px; color: #dc3545;"><?php echo $count; ?> records</span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+
+            <?php else: ?>
+                <div class="no-results">
+                    <h3>No Results Found</h3>
+                    <p>ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา กรุณาลองปรับเงื่อนไขใหม่</p>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+
+    <script>
+        function clearForm() {
+            document.getElementById('serial_pattern').value = ''; 
+            document.getElementById('pn_pattern').value = '';    
+            document.getElementById('start_date').value = '';
+            document.getElementById('end_date').value = '';
+        }
+        
+        function setToday() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('start_date').value = today;
+            document.getElementById('end_date').value = today;
+        }
+        
+        function setThisWeek() {
+            const today = new Date();
+            const firstDay = new Date(today.setDate(today.getDate() - today.getDay()));
+            const lastDay = new Date(today.setDate(today.getDate() - today.getDay() + 6));
+            
+            document.getElementById('start_date').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('end_date').value = lastDay.toISOString().split('T')[0];
+        }
+        
+        function setThisMonth() {
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            
+            document.getElementById('start_date').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('end_date').value = lastDay.toISOString().split('T')[0];
+        }
+        
+        // Auto-submit form when Enter is pressed
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.type !== 'button') {
+                e.target.form.submit();
+            }
+        });
+    </script>
+</body>
+</html>

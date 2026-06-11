@@ -1,0 +1,1740 @@
+<QualityReport 
+xmlns='urn:respironics-com:QualityReport20'
+schemaVersion='2.1'
+serialNumber='J50001414D0AA'
+modelNumber='CAX1130H12'
+plantCode='KETL'
+companyCode='RIUS'
+id='89E24678-83D8-11F0-9FF4-C4C6E65C8205'>
+
+<Equipment>
+<TestSoftwarePartNumber>3101071</TestSoftwarePartNumber>
+<TestSoftwareName>DreamStation Production Test</TestSoftwareName>
+<TestSoftwareRevision>V2.1.1</TestSoftwareRevision>
+<TestSystemPartNumber>3101071-04</TestSystemPartNumber>
+</Equipment>
+
+<Operator>
+<OperatorID>2631428850</OperatorID>
+</Operator>
+
+<UnitUnderTest>
+<Model>CAX1130H12</Model>
+<Material>CAX1130H12</Material>
+<Serial>J50001414D0AA</Serial>
+</UnitUnderTest>
+
+<TestResultsArray name='All Tests' count='203'>
+
+<TR>
+<S>1</S>
+<N>Verify Communication</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>2</S>
+<N>Set Test Configuration</N>
+<T>String</T>
+<V>0x00002043</V>
+<EQ>0x00002043</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>3</S>
+<N>Disable LCD Backlight Timeout</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>4</S>
+<N>Verify Therapy Software Version</N>
+<T>String</T>
+<V>V1.0.7.636</V>
+<EQ>V1.0.7.636</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>5</S>
+<N>Verify Valid UI Flash Version</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>6</S>
+<N>UI Flash Version</N>
+<T>String</T>
+<V>V32</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>7</S>
+<N>Initial Device Log Contents</N>
+<T>String</T>
+<V>EMPTY</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>8</S>
+<N>Initial Safe State Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>9</S>
+<N>Initial Error Log Contents</N>
+<T>String</T>
+<V>EMPTY</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>10</S>
+<N>Initial Error Log Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>11</S>
+<N>Verify SD Card Operation</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>12</S>
+<N>Initial Verify Device Test Mode</N>
+<T>String</T>
+<V>0</V>
+<EQ>0</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>13</S>
+<N>Verify PCA Serial Number</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>14</S>
+<N>PCA Serial Number</N>
+<T>String</T>
+<V>J13250012F</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>15</S>
+<N>Verify PCA Part Number</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>16</S>
+<N>PCA Part Number</N>
+<T>String</T>
+<V>1126899</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>17</S>
+<N>Verify PCA FCT Test Fixture Number</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>18</S>
+<N>PCA Functional Test Fixture Number</N>
+<T>String</T>
+<V>STATION16</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>19</S>
+<N>Verify Motor Cal Test Complete</N>
+<T>String</T>
+<V>1</V>
+<EQ>1</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>20</S>
+<N>Verify Motor Type</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>21</S>
+<N>Actual Motor Type</N>
+<T>String</T>
+<V>ASV</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>22</S>
+<N>Verify Motor Inductance La</N>
+<T>Number</T>
+<V>3347</V>
+<U>Counts</U>
+<LL>2996</LL>
+<UL>3975</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>23</S>
+<N>Verify Motor Inductance Lb</N>
+<T>Number</T>
+<V>3461</V>
+<U>Counts</U>
+<LL>3127</LL>
+<UL>4095</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>24</S>
+<N>Phase C Current Offset (00)</N>
+<T>Number</T>
+<V>0x0</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>25</S>
+<N>Phase C Current Gain (01)</N>
+<T>Number</T>
+<V>0x6A6C</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>26</S>
+<N>Phase B Current Offset (02)</N>
+<T>Number</T>
+<V>0x0</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>27</S>
+<N>Phase B Current Gain (03)</N>
+<T>Number</T>
+<V>0x6AC6</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>28</S>
+<N>Bus Voltage Offset (04)</N>
+<T>Number</T>
+<V>0x8</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>29</S>
+<N>Bus Voltage Gain (05)</N>
+<T>Number</T>
+<V>0x795D</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>30</S>
+<N>Ralpha (06)</N>
+<T>Number</T>
+<V>0x158F</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>31</S>
+<N>Lalpha (07)</N>
+<T>Number</T>
+<V>0xD13</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>32</S>
+<N>Rbeta (08)</N>
+<T>Number</T>
+<V>0x15DD</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>33</S>
+<N>Lbeta (09)</N>
+<T>Number</T>
+<V>0xD85</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>34</S>
+<N>Rmeasured (0A)</N>
+<T>Number</T>
+<V>0x15B6</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>35</S>
+<N>Restimate (0C)</N>
+<T>Number</T>
+<V>0x16F1</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>36</S>
+<N>Rnominal (0E)</N>
+<T>Number</T>
+<V>0x16F1</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>37</S>
+<N>Rworking (10)</N>
+<T>Number</T>
+<V>0x193C</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>38</S>
+<N>Lworking (11)</N>
+<T>Number</T>
+<V>0xD4C</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>39</S>
+<N>Motor Type (12)</N>
+<T>Number</T>
+<V>0x3</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>40</S>
+<N>Motor Type Foward Pressure Ave (13)</N>
+<T>Number</T>
+<V>0x930</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>41</S>
+<N>Motor Type Foward Pressure Std Dev (14)</N>
+<T>Number</T>
+<V>0x8</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>42</S>
+<N>Motor Type Foward Flow Ave (15)</N>
+<T>Number</T>
+<V>0x1BF</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>43</S>
+<N>Motor Type Foward Flow Std Dev (16)</N>
+<T>Number</T>
+<V>0x5</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>44</S>
+<N>Motor Type Reverse Pressure Ave (17)</N>
+<T>Number</T>
+<V>0x9B1</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>45</S>
+<N>Motor Type Reverse Pressure Std Dev (18)</N>
+<T>Number</T>
+<V>0x7</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>46</S>
+<N>Motor Type Reverse Flow Ave (19)</N>
+<T>Number</T>
+<V>0x1CA</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>47</S>
+<N>Motor Type Reverse Flow Std Dev (1A)</N>
+<T>Number</T>
+<V>0x5</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>48</S>
+<N>Motor Cal Complete Test Bit (1B)</N>
+<T>Number</T>
+<V>0x1</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>49</S>
+<N>Set Posttest Fixture Number</N>
+<T>String</T>
+<V>3101071-04</V>
+<EQ>3101071-04</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>50</S>
+<N>Set Serial Number</N>
+<T>SERNR</T>
+<V>J50001414D0AA</V>
+<EQ>J50001414D0AA</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>51</S>
+<N>Set Model Number</N>
+<T>String</T>
+<V>1130X120</V>
+<EQ>1130X120</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>52</S>
+<N>Set Market Code</N>
+<T>String</T>
+<V>CA</V>
+<EQ>CA</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>53</S>
+<N>Set Product ID</N>
+<T>String</T>
+<V>Kahootz DreamStation AVAPS 30cm w AAM</V>
+<EQ>Kahootz DreamStation AVAPS 30cm w AAM</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>54</S>
+<N>Verify Therapy Button Switch</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>55</S>
+<N>Verify Ramp Button Switch</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>56</S>
+<N>Verify Encoder Button Switch</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>57</S>
+<N>Verify Rotary Encoder CW Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>58</S>
+<N>Verify Rotary Encoder CCW Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>59</S>
+<N>Verify LCD Backlight LEDs ON</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>60</S>
+<N>Verify LCD Backlight LEDs OFF</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>61</S>
+<N>Verify Therapy (Power) LED ON</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>62</S>
+<N>Verify Therapy (Power) LED OFF</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>63</S>
+<N>Verify 2 YELLOW ORANGE LEDs are ON</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>64</S>
+<N>Verify 2 YELLOW ORANGE LEDs are OFF</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>65</S>
+<N>Verify 2 RED LEDs are ON</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>66</S>
+<N>Verify 2 RED LEDs are OFF</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>67</S>
+<N>Verify All Display Pixels are ON RED.</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>68</S>
+<N>Verify All Display Pixels are ON GREEN.</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>69</S>
+<N>Verify All Display Pixels are ON BLUE.</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>70</S>
+<N>Verify All Display Pixels are OFF.</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>71</S>
+<N>Turn LCD Backlight ON</N>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>72</S>
+<N>Verify Real Time Clock</N>
+<T>Number</T>
+<V>1756362460</V>
+<U>Second</U>
+<LL>1756361949</LL>
+<UL>1756362973</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>73</S>
+<N>PC Date and Time</N>
+<T>String</T>
+<V>01:27:41 PM, 08/28/2025</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>74</S>
+<N>UUT Initial Time of Day</N>
+<T>String</T>
+<V>09:47:19 PM, 04/03/2025</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>75</S>
+<N>UUT Date and Time</N>
+<T>String</T>
+<V>01:27:40 PM, 08/28/2025</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>76</S>
+<N>Verify Initial Time of Day</N>
+<T>Number</T>
+<V>1743691639</V>
+<U>Second</U>
+<LL>1451624400</LL>
+<UL>1756362461</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>77</S>
+<N>Verify Ambient Relative Humidity</N>
+<T>Number</T>
+<V>64.9</V>
+<U>Percent</U>
+<LL>5.0</LL>
+<UL>95.0</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>78</S>
+<N>Verify Ambient Temp Sensor</N>
+<T>Number</T>
+<V>24.3</V>
+<U>Celsius</U>
+<LL>5.0</LL>
+<UL>45.0</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>79</S>
+<N>Verify Ambient Light Sensor UNCOVERED</N>
+<T>Number</T>
+<V>4066.5</V>
+<U>Counts</U>
+<LL>1536.0</LL>
+<UL>32767.0</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>80</S>
+<N>Verify Supply Voltage</N>
+<T>Number</T>
+<V>11.63</V>
+<U>Volts</U>
+<LL>11.00</LL>
+<UL>13.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>81</S>
+<N>Verify Power Supply ID</N>
+<T>String</T>
+<V>80 Watt</V>
+<EQ>80 Watt</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>82</S>
+<N>Verify Humidifier Plate Temp</N>
+<T>Number</T>
+<V>25.10</V>
+<U>Celsius</U>
+<LL>22.00</LL>
+<UL>28.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>83</S>
+<N>Verify Heated Tube Temp</N>
+<T>Number</T>
+<V>10.10</V>
+<U>Celsius</U>
+<LL>6.90</LL>
+<UL>12.90</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>84</S>
+<N>Verify Humidifier ON</N>
+<T>Number</T>
+<V>3.24</V>
+<U>Amps</U>
+<LL>3.00</LL>
+<UL>5.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>85</S>
+<N>Verify Humidifier OFF</N>
+<T>Number</T>
+<V>0.00</V>
+<U>Amps</U>
+<LL>0.00</LL>
+<UL>0.02</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>86</S>
+<N>Verify Heated Tube ON</N>
+<T>Number</T>
+<V>1.25</V>
+<U>Amps</U>
+<LL>1.00</LL>
+<UL>2.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>87</S>
+<N>STD DC Current</N>
+<T>Number</T>
+<V>1.41</V>
+<U>Amps</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>88</S>
+<N>Verify RT DC Current</N>
+<T>Number</T>
+<V>1.41</V>
+<U>Amps</U>
+<LL>1.27</LL>
+<UL>1.55</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>89</S>
+<N>RT Current Percent Error</N>
+<T>Number</T>
+<V>0.00</V>
+<U>Percent</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>90</S>
+<N>Verify Heated Tube OFF</N>
+<T>Number</T>
+<V>0.00</V>
+<U>Amps</U>
+<LL>0.00</LL>
+<UL>0.02</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>91</S>
+<N>Verify Manometer Zero</N>
+<T>Number</T>
+<V>0.00</V>
+<U>cmH2O</U>
+<LL>-0.05</LL>
+<UL>0.05</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>92</S>
+<N>Verify Flow Controller Zero</N>
+<T>Number</T>
+<V>0.01</V>
+<U>LPM</U>
+<LL>-0.15</LL>
+<UL>0.15</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>93</S>
+<N>Verify Pressure Sensor Auto Null</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>94</S>
+<N>Verify Pressure Sensor Auto Null Offset</N>
+<T>Number</T>
+<V>-0.13</V>
+<U>cmH2O</U>
+<LL>-2.00</LL>
+<UL>2.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>95</S>
+<N>Verify Compensated Pressure</N>
+<T>Number</T>
+<V>0.00</V>
+<U>cmH2O</U>
+<LL>-0.75</LL>
+<UL>0.75</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>96</S>
+<N>Verify Flow Sensor Auto Null</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>97</S>
+<N>Verify Flow Sensor Auto Null Offset</N>
+<T>Number</T>
+<V>-2.00</V>
+<U>Counts</U>
+<LL>-200.00</LL>
+<UL>200.00</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>98</S>
+<N>Verify Barometric Pressure</N>
+<T>Number</T>
+<V>29.78</V>
+<U>InHg</U>
+<LL>28.24</LL>
+<UL>31.22</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>99</S>
+<N>Barometric Pressure Std</N>
+<T>Number</T>
+<V>29.73</V>
+<U>InHg</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>100</S>
+<N>Barometric Pressure Percent Error</N>
+<T>Number</T>
+<V>0.17</V>
+<U>Percent</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>101</S>
+<N>4 cmH2O Uncompensated Total Flow</N>
+<T>Number</T>
+<V>-0.13</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>102</S>
+<N>4 cmH2O Blower Speed</N>
+<T>Number</T>
+<V>9343.00</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>103</S>
+<N>4 cmH2O Motor Drive Motor Current</N>
+<T>Number</T>
+<V>389.86</V>
+<U>mA</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>104</S>
+<N>4 cmH2O Motor Drive I^2</N>
+<T>Number</T>
+<V>211.67</V>
+<U>mA^2</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>105</S>
+<N>4 cmH2O Raw Bulk Voltage</N>
+<T>Number</T>
+<V>18841.50</V>
+<U>Counts</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>106</S>
+<N>12 cmH2O Uncompensated Total Flow</N>
+<T>Number</T>
+<V>1.38</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>107</S>
+<N>12 cmH2O Blower Speed</N>
+<T>Number</T>
+<V>16078.50</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>108</S>
+<N>12 cmH2O Motor Drive Motor Current</N>
+<T>Number</T>
+<V>740.36</V>
+<U>mA</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>109</S>
+<N>12 cmH2O Motor Drive I^2</N>
+<T>Number</T>
+<V>227.53</V>
+<U>mA^2</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>110</S>
+<N>12 cmH2O Raw Bulk Voltage</N>
+<T>Number</T>
+<V>18676.50</V>
+<U>Counts</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>111</S>
+<N>20 cmH2O Uncompensated Total Flow</N>
+<T>Number</T>
+<V>-0.65</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>112</S>
+<N>20 cmH2O Blower Speed</N>
+<T>Number</T>
+<V>20690.50</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>113</S>
+<N>20 cmH2O Motor Drive Motor Current</N>
+<T>Number</T>
+<V>1004.64</V>
+<U>mA</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>114</S>
+<N>20 cmH2O Motor Drive I^2</N>
+<T>Number</T>
+<V>145.79</V>
+<U>mA^2</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>115</S>
+<N>20 cmH2O Raw Bulk Voltage</N>
+<T>Number</T>
+<V>18554.50</V>
+<U>Counts</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>116</S>
+<N>25 cmH2O Uncompensated Total Flow</N>
+<T>Number</T>
+<V>0.55</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>117</S>
+<N>25 cmH2O Blower Speed</N>
+<T>Number</T>
+<V>23142.50</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>118</S>
+<N>25 cmH2O Motor Drive Motor Current</N>
+<T>Number</T>
+<V>1143.95</V>
+<U>mA</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>119</S>
+<N>25 cmH2O Motor Drive I^2</N>
+<T>Number</T>
+<V>63.44</V>
+<U>mA^2</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>120</S>
+<N>25 cmH2O Raw Bulk Voltage</N>
+<T>Number</T>
+<V>18437.50</V>
+<U>Counts</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>121</S>
+<N>30 cmH2O Uncompensated Total Flow</N>
+<T>Number</T>
+<V>0.95</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>122</S>
+<N>30 cmH2O Blower Speed</N>
+<T>Number</T>
+<V>25317.50</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>123</S>
+<N>30 cmH2O Motor Drive Motor Current</N>
+<T>Number</T>
+<V>1455.84</V>
+<U>mA</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>124</S>
+<N>30 cmH2O Motor Drive I^2</N>
+<T>Number</T>
+<V>80.52</V>
+<U>mA^2</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>125</S>
+<N>30 cmH2O Raw Bulk Voltage</N>
+<T>Number</T>
+<V>18258.50</V>
+<U>Counts</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>126</S>
+<N>Pressure Stability Check</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>127</S>
+<N>4 cmH2O Pressure Differential Test</N>
+<T>Number</T>
+<V>-0.01</V>
+<U>cmH2O</U>
+<LL>-0.50</LL>
+<UL>0.50</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>128</S>
+<N>4 cmH2O Pressure STD</N>
+<T>Number</T>
+<V>4.00</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>129</S>
+<N>4 cmH2O Pressure RT</N>
+<T>Number</T>
+<V>4.01</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>130</S>
+<N>12 cmH2O Pressure Differential Test</N>
+<T>Number</T>
+<V>-0.04</V>
+<U>cmH2O</U>
+<LL>-0.50</LL>
+<UL>0.50</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>131</S>
+<N>12 cmH2O Pressure STD</N>
+<T>Number</T>
+<V>11.98</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>132</S>
+<N>12 cmH2O Pressure RT</N>
+<T>Number</T>
+<V>12.02</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>133</S>
+<N>20 cmH2O Pressure Differential Test</N>
+<T>Number</T>
+<V>-0.06</V>
+<U>cmH2O</U>
+<LL>-0.50</LL>
+<UL>0.50</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>134</S>
+<N>20 cmH2O Pressure STD</N>
+<T>Number</T>
+<V>19.96</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>135</S>
+<N>20 cmH2O Pressure RT</N>
+<T>Number</T>
+<V>20.02</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>136</S>
+<N>25 cmH2O Pressure Differential Test</N>
+<T>Number</T>
+<V>-0.08</V>
+<U>cmH2O</U>
+<LL>-0.50</LL>
+<UL>0.50</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>137</S>
+<N>25 cmH2O Pressure STD</N>
+<T>Number</T>
+<V>24.93</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>138</S>
+<N>25 cmH2O Pressure RT</N>
+<T>Number</T>
+<V>25.01</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>139</S>
+<N>30 cmH2O Pressure Differential Test</N>
+<T>Number</T>
+<V>-0.08</V>
+<U>cmH2O</U>
+<LL>-0.50</LL>
+<UL>0.50</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>140</S>
+<N>30 cmH2O Pressure STD</N>
+<T>Number</T>
+<V>29.92</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>141</S>
+<N>30 cmH2O Pressure RT</N>
+<T>Number</T>
+<V>30.00</V>
+<U>cmH2O</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>142</S>
+<N>110 LPM Flow Test</N>
+<T>Number</T>
+<V>117.74</V>
+<U>LPM</U>
+<LL>88.76</LL>
+<UL>131.86</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>143</S>
+<N>110 LPM Flowmeter Value</N>
+<T>Number</T>
+<V>110.31</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>144</S>
+<N>40 LPM Flow Test</N>
+<T>Number</T>
+<V>43.49</V>
+<U>LPM</U>
+<LL>28.70</LL>
+<UL>50.60</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>145</S>
+<N>40 LPM Flowmeter Value</N>
+<T>Number</T>
+<V>39.65</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>146</S>
+<N>0 LPM Flow Test</N>
+<T>Number</T>
+<V>-0.30</V>
+<U>LPM</U>
+<LL>-3.01</LL>
+<UL>2.99</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>147</S>
+<N>0 LPM Flowmeter Value</N>
+<T>Number</T>
+<V>-0.01</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>148</S>
+<N>-40 LPM Flow Test</N>
+<T>Number</T>
+<V>-43.53</V>
+<U>LPM</U>
+<LL>-50.98</LL>
+<UL>-28.98</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>149</S>
+<N>-40 LPM Flowmeter Value</N>
+<T>Number</T>
+<V>-39.98</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>150</S>
+<N>-110 LPM Flow Test</N>
+<T>Number</T>
+<V>-121.92</V>
+<U>LPM</U>
+<LL>-131.09</LL>
+<UL>-88.19</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>151</S>
+<N>-110 LPM Flowmeter Value</N>
+<T>Number</T>
+<V>-109.64</V>
+<U>LPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>152</S>
+<N>Max Flow Motor Speed</N>
+<T>Number</T>
+<V>26000</V>
+<U>RPM</U>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>153</S>
+<N>Set MAC Address</N>
+<T>IEEE802-MAC</T>
+<V>001FFF120C9E</V>
+<EQ>001FFF120C9E</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>154</S>
+<N>Reset Patient Data</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>155</S>
+<N>Verify Zero Blower Time</N>
+<T>Number</T>
+<V>0.0</V>
+<U>Hour</U>
+<EQ>0.0</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>156</S>
+<N>Set First Time Use</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>157</S>
+<N>Set and Verify Time Zone Offset</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>158</S>
+<N>Reset Machine Time</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>159</S>
+<N>Reset Next Day Threshold Timestamp</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>160</S>
+<N>Pre Set Device Identity Config Safe State Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>161</S>
+<N>Set Device Identity Configuration</N>
+<T>String</T>
+<V>x0000000A02DF00040001000300000187</V>
+<EQ>x0000000A02DF00040001000300000187</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>162</S>
+<N>Lock NVRAM Identity Config and Verify Mask</N>
+<T>String</T>
+<V>0x0000000000000000000000000000000F</V>
+<EQ>0x0000000000000000000000000000000F</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>163</S>
+<N>Lock NVRAM Identity Config and Verify Value</N>
+<T>String</T>
+<V>0x00000000000000000000000000000007</V>
+<EQ>0x00000000000000000000000000000007</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>164</S>
+<N>Pre Set Language Available Config Safe State Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>165</S>
+<N>Set Language Available Configuration</N>
+<T>String</T>
+<V>x100805</V>
+<EQ>x100805</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>166</S>
+<N>Set Default Language</N>
+<T>String</T>
+<V>English</V>
+<EQ>English</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>167</S>
+<N>Set As Shipped Configuration</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>168</S>
+<N>Erase All Reminder Messages</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>169</S>
+<N>Set As Shipped Message Date Format</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>170</S>
+<N>Set As Shipped Message Configurations</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>171</S>
+<N>Set Canned Messages as Default Messages</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>172</S>
+<N>Reboot Device and Verify Communication</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>173</S>
+<N>Loss of Power Test (LED)</N>
+<T>String</T>
+<V>TRUE</V>
+<EQ>TRUE</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>174</S>
+<N>Loss of Power Test</N>
+<T>String</T>
+<V>TRUE</V>
+<EQ>TRUE</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>175</S>
+<N>Verify First Time Use</N>
+<T>Number</T>
+<V>0</V>
+<U>Second</U>
+<EQ>0</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>176</S>
+<N>Verify Machine Time</N>
+<T>Number</T>
+<V>0.0</V>
+<U>Hours</U>
+<EQ>0.0</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>177</S>
+<N>Verify Next Day Threshold Timestamp</N>
+<T>Number</T>
+<V>1756404000.0</V>
+<U>Seconds</U>
+<LL>43201.0</LL>
+<UL>+INF</UL>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>178</S>
+<N>Verify Product ID</N>
+<T>String</T>
+<V>Kahootz DreamStation AVAPS 30cm w AAM</V>
+<EQ>Kahootz DreamStation AVAPS 30cm w AAM</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>179</S>
+<N>Verify Serial Number</N>
+<T>SERNR</T>
+<V>J50001414D0AA</V>
+<EQ>J50001414D0AA</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>180</S>
+<N>Verify Model Number</N>
+<T>String</T>
+<V>1130X120</V>
+<EQ>1130X120</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>181</S>
+<N>Verify Market Code</N>
+<T>String</T>
+<V>CA</V>
+<EQ>CA</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>182</S>
+<N>Verify Device Identity Configuration</N>
+<T>String</T>
+<V>x0000000A02DF00040001000300000187</V>
+<EQ>x0000000A02DF00040001000300000187</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>183</S>
+<N>Verify Language Available Configuration</N>
+<T>String</T>
+<V>x100805</V>
+<EQ>x100805</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>184</S>
+<N>Verify Default Language</N>
+<T>String</T>
+<V>English</V>
+<EQ>English</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>185</S>
+<N>Verify As Shipped Configuration</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>186</S>
+<N>Verify As Shipped Configuration Failure</N>
+<T>String</T>
+<V>NONE</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>187</S>
+<N>Verify As Shipped Message Config 1</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>188</S>
+<N>Verify As Shipped Message Config 2</N>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>189</S>
+<N>Verify As Shipped Message Config 3</N>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>190</S>
+<N>Verify As Shipped Message Config 4</N>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>191</S>
+<N>Verify MAC Address</N>
+<T>IEEE802-MAC</T>
+<V>001FFF120C9E</V>
+<EQ>001FFF120C9E</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>192</S>
+<N>Set and Verify Hardlock</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>193</S>
+<N>OTP Lock Attempts</N>
+<T>Number</T>
+<V>1</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>194</S>
+<N>Final Device Log Contents</N>
+<T>String</T>
+<V>E-32770 T-08/28/2025 - 01:29:08 PM  x027C00F4000000000000 | E-32770 T-08/28/2025 - 01:29:06 PM  x027C7F00000000000000 | E-32788 T-08/28/2025 - 01:29:01 PM  x027C0500000000000000 </V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>195</S>
+<N>Final Safe State Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>196</S>
+<N>Final Error Log Contents</N>
+<T>String</T>
+<V>EMPTY</V>
+<X>NOTE</X>
+</TR>
+
+<TR>
+<S>197</S>
+<N>Final Error Log Test</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>198</S>
+<N>LCD Backlight Timeout</N>
+<T>String</T>
+<V>0x00</V>
+<EQ>0x00</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>199</S>
+<N>Verify Encryption Configuration Bits</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>200</S>
+<N>Set and Verify Final Test Configuration</N>
+<T>String</T>
+<V>0x00000000</V>
+<EQ>0x00000000</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>201</S>
+<N>Final Verify Device Test Mode</N>
+<T>String</T>
+<V>0</V>
+<EQ>0</EQ>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>202</S>
+<N>Set and Verify Time Zone Offset Flag</N>
+<X>PASS</X>
+</TR>
+
+<TR>
+<S>203</S>
+<N>Enter Bootloader Mode Before Power Off</N>
+<X>PASS</X>
+</TR>
+
+</TestResultsArray>
+
+<KeyParameterArray count='2'>
+<IEEE802-MAC>001FFF120C9E</IEEE802-MAC>
+<PCA-SERIAL>J13250012F</PCA-SERIAL>
+</KeyParameterArray>
+
+<Outcome>
+<OperationalMode>Production Mode</OperationalMode>
+<TestStartedOn>2025-08-28T06:26:53Z</TestStartedOn>
+<ElapsedTestTime>03 min 14 sec</ElapsedTestTime>
+<Status>PASS</Status>
+<DefectTypeText></DefectTypeText>
+</Outcome>
+
+<ProgressPoint>
+<ReportingStation>(18455) DS1-POST-TEST [3101071-04]</ReportingStation>
+<ReportingTime>2025-08-28T06:30:50Z</ReportingTime>
+<ReportingState>(63999) AS-TESTED</ReportingState>
+</ProgressPoint>
+
+</QualityReport>
